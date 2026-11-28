@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts | Portal Oficial do Mundo Bruxo</title>
+    <!-- Carregando Tailwind CSS para estrutura responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes temáticas: Cinzel para títulos mágicos e Lora para leitura confortável -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis dinâmicas de tema (Padrão: Grifinória) */
+        :root {
+            --bg-principal: #140808;
+            --bg-card: rgba(34, 14, 14, 0.92);
+            --bg-header: rgba(28, 7, 7, 0.96);
+            --cor-primaria: #740001;
+            --cor-secundaria: #ae0001;
+            --cor-destaque: #eeba30;
+            --cor-borda: #8b6914;
+            --cor-texto: #f5ebd6;
+            --cor-texto-suave: #cbbba0;
+            --brilho-magico: rgba(238, 186, 48, 0.45);
+        }
+
+        /* Tema Sonserina */
+        body.tema-sonserina {
+            --bg-principal: #07120c;
+            --bg-card: rgba(12, 28, 20, 0.92);
+            --bg-header: rgba(8, 22, 15, 0.96);
+            --cor-primaria: #1a472a;
+            --cor-secundaria: #2a623d;
+            --cor-destaque: #c0c0c0;
+            --cor-borda: #5d8a6e;
+            --cor-texto: #e8f3ec;
+            --cor-texto-suave: #a3c2ae;
+            --brilho-magico: rgba(192, 192, 192, 0.45);
+        }
+
+        /* Tema Corvinal */
+        body.tema-corvinal {
+            --bg-principal: #070d19;
+            --bg-card: rgba(13, 24, 46, 0.92);
+            --bg-header: rgba(9, 17, 34, 0.96);
+            --cor-primaria: #0e1a40;
+            --cor-secundaria: #222f5b;
+            --cor-destaque: #cd7f32;
+            --cor-borda: #946b2d;
+            --cor-texto: #e6ecf8;
+            --cor-texto-suave: #a4b5d6;
+            --brilho-magico: rgba(205, 127, 50, 0.45);
+        }
+
+        /* Tema Lufa-Lufa */
+        body.tema-lufalufa {
+            --bg-principal: #141207;
+            --bg-card: rgba(30, 27, 12, 0.92);
+            --bg-header: rgba(22, 20, 8, 0.96);
+            --cor-primaria: #372e29;
+            --cor-secundaria: #726255;
+            --cor-destaque: #ecb939;
+            --cor-borda: #b5891d;
+            --cor-texto: #f7f3e3;
+            --cor-texto-suave: #cfc6a5;
+            --brilho-magico: rgba(236, 185, 57, 0.45);
+        }
+
+        /* Modo Pergaminho Claro (Feitiço Lumos Maxima) */
+        body.modo-lumos {
+            --bg-principal: #efe5cc;
+            --bg-card: rgba(248, 240, 220, 0.96);
+            --bg-header: rgba(235, 221, 190, 0.98);
+            --cor-texto: #2b1d0e;
+            --cor-texto-suave: #594127;
+            --cor-destaque: #8a5a00;
+            --cor-borda: #9c7a3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lora', Georgia, serif;
+            background-color: var(--bg-principal);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(238, 186, 48, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(238, 186, 48, 0.06) 0%, transparent 40%);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .fonte-magica {
+            font-family: 'Cinzel', Georgia, serif;
+        }
+
+        /* Cabeçalho Fixo */
+        .cabecalho-fixo {
+            background-color: var(--bg-header);
+            border-bottom: 2px solid var(--cor-destaque);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        /* Botões Interativos Estilizados */
+        .btn-magico {
+            background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+            color: #fff;
+            border: 1px solid var(--cor-destaque);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .btn-magico:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 14px var(--brilho-magico);
+            filter: brightness(1.15);
+        }
+
+        .btn-magico:active {
+            transform: translateY(0);
+        }
+
+        .btn-nav {
+            color: var(--cor-texto);
+            border: 1px solid transparent;
+            padding: 0.5rem 0.9rem;
+            border-radius: 0.5rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-nav:hover, .btn-nav.ativo {
+            border-color: var(--cor-destaque);
+            background-color: rgba(238, 186, 48, 0.14);
+            color: var(--cor-destaque);
+            box-shadow: 0 0 10px var(--brilho-magico);
+        }
+
+        /* Cards Estilizados */
+        .card-pergaminho {
+            background-color: var(--bg-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 0.75rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .texto-destaque {
+            color: var(--cor-destaque);
+        }
+
+        .texto-suave {
+            color: var(--cor-texto-suave);
+        }
+
+        /* Animações dos Feitiços */
+        @keyframes flutuarLeviosa {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(1.5deg); }
+        }
+
+        .efeito-leviosa {
+            animation: flutuarLeviosa 2.8s ease-in-out infinite;
+            box-shadow: 0 18px 30px rgba(238, 186, 48, 0.35) !important;
+        }
+
+        /* Camada de Efeitos Visuais de Feitiços na Tela */
+        #camadaFeitico {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .flash-expelliarmus {
+            background: radial-gradient(circle, rgba(255, 30, 30, 0.65) 0%, rgba(180, 0, 0, 0.2) 60%, transparent 100%);
+            opacity: 1 !important;
+        }
+
+        .flash-patronum {
+            background: radial-gradient(circle, rgba(200, 240, 255, 0.8) 0%, rgba(100, 180, 255, 0.35) 60%, transparent 100%);
+            opacity: 1 !important;
+        }
+
+        .flash-protego {
+            box-shadow: inset 0 0 90px 25px rgba(80, 200, 255, 0.75);
+            opacity: 1 !important;
+        }
+
+        /* Partículas estelares decorativas */
+        .estrela-flutuante {
+            animation: pulsarBrilho 3s infinite alternate;
+        }
+
+        @keyframes pulsarBrilho {
+            0% { opacity: 0.4; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.08); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Camada invisível que acende quando feitiços são lançados -->
+    <div id="camadaFeitico"></div>
+
+    <!-- Notificação / Pergaminho Flutuante de Feedback -->
+    <div id="notificacaoMagica" class="fixed bottom-5 right-5 z-50 hidden max-w-sm card-pergaminho p-4 border-2 shadow-2xl transition-all duration-300">
+        <div class="flex items-center gap-3">
+            <span id="iconeNotificacao" class="text-2xl">🪄</span>
+            <div>
+                <h4 id="tituloNotificacao" class="fonte-magica font-bold text-sm texto-destaque">Feitiço Lançado!</h4>
+                <p id="textoNotificacao" class="text-xs mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO FIXO COM BOTÕES INTERATIVOS -->
+    <header class="cabecalho-fixo sticky top-0 z-40 w-full">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            
+            <!-- Linha Superior: Logo, Título e Controles Rápidos -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-yellow-600/30">
+                
+                <!-- Brasão SVG + Título -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-full flex items-center justify-center border-2 border-yellow-500/80 bg-black/40 shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Brasão H estilizado em SVG -->
+                        <svg class="w-7 h-7 texto-destaque" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                            <path d="M12 8 L52 8 L52 34 C52 48 32 58 32 58 C32 58 12 48 12 34 Z" />
+                            <path d="M23 20 V42 M41 20 V42 M23 31 H41" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="fonte-magica text-lg sm:text-xl font-extrabold tracking-wider texto-destaque block leading-tight">
+                            HOGWARTS
+                        </span>
+                        <span class="text-xs texto-suave italic block">Portal do Mundo Bruxo</span>
+                    </div>
+                </a>
+
+                <!-- Botões de Navegação Principal -->
+                <nav aria-label="Navegação Principal" class="hidden md:flex items-center gap-2">
+                    <a href="#inicio" class="btn-nav ativo">🏰 Castelo</a>
+                    <a href="#casas" class="btn-nav">🛡️ As 4 Casas</a>
+                    <a href="#feiticos" class="btn-nav">🪄 Grimório</a>
+                    <a href="#chapeu" class="btn-nav">🎩 Chapéu Seletor</a>
+                </nav>
+
+                <!-- Botões de Acessibilidade e Iluminação -->
+                <div class="flex items-center gap-2">
+                    <button id="btnLumos" class="btn-magico px-3 py-1.5 rounded-lg text-xs sm:text-sm flex items-center gap-1" title="Alternar iluminação da página">
+                        <span>☀️</span> <span id="txtLumos">Lumos</span>
+                    </button>
+                    <button id="btnFonteMais" class="btn-magico px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" title="Aumentar tamanho do texto" aria-label="Aumentar fonte">
+                        A+
+                    </button>
+                    <button id="btnFonteMenos" class="btn-magico px-2.5 py-1.5 rounded-lg text-xs sm:text-sm" title="Diminuir tamanho do texto" aria-label="Diminuir fonte">
+                        A-
+                    </button>
+                    <!-- Botão Menu Mobile -->
+                    <button id="btnMenuMobile" class="md:hidden btn-magico px-3 py-1.5 rounded-lg text-sm" aria-label="Abrir menu">
+                        ☰
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Mobile Retrátil -->
+            <nav id="menuMobile" class="hidden md:hidden flex-col gap-2 pt-3 pb-2 border-b border-yellow-600/30">
+                <a href="#inicio" class="btn-nav block text-center">🏰 Castelo de Hogwarts</a>
+                <a href="#casas" class="btn-nav block text-center">🛡️ As 4 Casas</a>
+                <a href="#feiticos" class="btn-nav block text-center">🪄 Grimório de Feitiços</a>
+                <a href="#chapeu" class="btn-nav block text-center">🎩 Quiz do Chapéu Seletor</a>
+            </nav>
+
+            <!-- Barra Interativa de Escolha de Casa (Muda o tema visual do site inteiro) -->
+            <div class="pt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="fonte-magica texto-suave font-semibold">Escolha as cores da sua Casa:</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="mudarTemaCasa('grifinoria')" class="px-2.5 py-1 rounded border border-yellow-500/60 bg-[#740001] text-yellow-200 font-semibold hover:scale-105 transition cursor-pointer">
+                        🦁 Grifinória
+                    </button>
+                    <button onclick="mudarTemaCasa('sonserina')" class="px-2.5 py-1 rounded border border-gray-300/60 bg-[#1a472a] text-gray-100 font-semibold hover:scale-105 transition cursor-pointer">
+                        🐍 Sonserina
+                    </button>
+                    <button onclick="mudarTemaCasa('corvinal')" class="px-2.5 py-1 rounded border border-amber-500/60 bg-[#0e1a40] text-amber-200 font-semibold hover:scale-105 transition cursor-pointer">
+                        🦅 Corvinal
+                    </button>
+                    <button onclick="mudarTemaCasa('lufalufa')" class="px-2.5 py-1 rounded border border-yellow-400/60 bg-[#372e29] text-yellow-300 font-semibold hover:scale-105 transition cursor-pointer">
+                        🦡 Lufa-Lufa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="conteudoPrincipal" class="max-w-6xl mx-auto px-4 py-8 space-y-14">
+
+        <!-- SEÇÃO 1: BANNER HERO INTERATIVO -->
+        <section id="inicio" class="card-pergaminho p-6 sm:p-10 text-center relative overflow-hidden">
+            <div class="estrela-flutuante text-2xl mb-2">⚡ ✨ 🦉</div>
+            <p class="uppercase tracking-widest text-xs sm:text-sm texto-destaque font-semibold mb-2">
+                Draco Dormiens Nunquam Titillandus
+            </p>
+            <h1 class="text-3xl sm:text-5xl font-extrabold mb-4 leading-tight">
+                Bem-vindo à Escola de Magia e Bruxaria de <span class="texto-destaque">Hogwarts</span>
+            </h1>
+            <p class="max-w-2xl mx-auto texto-suave text-base sm:text-lg mb-8 leading-relaxed">
+                Explore os segredos das quatro casas fundadoras, teste sua varinha lançando encantamentos reais no nosso grimório interativo e descubra onde o Chapéu Seletor colocaria você.
+            </p>
+
+            <!-- Botões de Ação Rápida no Hero -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#chapeu" class="btn-magico px-6 py-3 rounded-xl text-sm sm:text-base inline-flex items-center gap-2">
+                    🎩 Fazer Cerimônia de Seleção
+                </a>
+                <a href="#feiticos" class="btn-magico px-6 py-3 rounded-xl text-sm sm:text-base inline-flex items-center gap-2">
+                    🪄 Praticar Feitiços Agora
+                </a>
+                <button id="btnCartaHogwarts" class="px-6 py-3 rounded-xl border border-yellow-500/70 hover:bg-yellow-500/15 texto-destaque fonte-magica font-bold text-sm sm:text-base transition cursor-pointer">
+                    ✉️ Abrir Carta de Aceitação
+                </button>
+            </div>
+
+            <!-- Modal/Caixa Expansível da Carta de Hogwarts -->
+            <div id="caixaCarta" class="hidden mt-8 max-w-xl mx-auto p-6 rounded-lg bg-[#f4e4bc] text-[#2c1e12] border-2 border-[#8b5a2b] text-left shadow-inner transition-all">
+                <div class="flex justify-between items-center border-b border-[#8b5a2b]/40 pb-2 mb-3">
+                    <span class="fonte-magica font-bold text-sm text-[#740001]">ESCOLA DE MAGIA E BRUXARIA DE HOGWARTS</span>
+                    <button onclick="document.getElementById('caixaCarta').classList.add('hidden')" class="text-sm font-bold px-2 py-0.5 rounded bg-[#740001] text-white cursor-pointer">✕</button>
+                </div>
+                <p class="font-bold mb-2">Prezado(a) Bruxo(a),</p>
+                <p class="text-sm mb-3 leading-relaxed">
+                    Temos o prazer de informar que V. Sa. tem uma vaga na Escola de Magia e Bruxaria de Hogwarts. Estamos anexando uma lista dos livros e equipamentos necessários. O ano letivo começa em 1º de setembro. Aguardamos sua coruja até 31 de julho, no mais tardar.
+                </p>
+                <p class="text-sm italic font-semibold">Atenciosamente,<br>Minerva McGonagall — Diretora Substituta</p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: AS QUATRO CASAS DE HOGWARTS (INTERATIVO) -->
+        <section id="casas" class="space-y-6">
+            <div class="text-center">
+                <h2 class="text-2xl sm:text-4xl font-bold texto-destaque">🛡️ As Quatro Casas de Hogwarts</h2>
+                <p class="texto-suave mt-2">Clique nos botões abaixo para inspecionar os detalhes de cada casa fundadora.</p>
+            </div>
+
+            <!-- Botões de Filtro / Seleção de Casa -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="selecionarDetalheCasa('grifinoria')" id="tab-grifinoria" class="btn-magico px-5 py-2.5 rounded-xl text-sm sm:text-base">
+                    🦁 Grifinória
+                </button>
+                <button onclick="selecionarDetalheCasa('sonserina')" id="tab-sonserina" class="btn-magico px-5 py-2.5 rounded-xl text-sm sm:text-base">
+                    🐍 Sonserina
+                </button>
+                <button onclick="selecionarDetalheCasa('corvinal')" id="tab-corvinal" class="btn-magico px-5 py-2.5 rounded-xl text-sm sm:text-base">
+                    🦅 Corvinal
+                </button>
+                <button onclick="selecionarDetalheCasa('lufalufa')" id="tab-lufalufa" class="btn-magico px-5 py-2.5 rounded-xl text-sm sm:text-base">
+                    🦡 Lufa-Lufa
+                </button>
+            </div>
+
+            <!-- Painel Dinâmico da Casa Selecionada -->
+            <div id="painelCasa" class="card-pergaminho p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <div class="flex flex-col items-center justify-center p-6 rounded-xl bg-black/25 border border-yellow-500/30 text-center">
+                    <span id="casaEmoji" class="text-6xl mb-3">🦁</span>
+                    <h3 id="casaNome" class="text-2xl font-bold texto-destaque">Grifinória</h3>
+                    <span id="casaLema" class="text-xs italic texto-suave mt-1">“Onde habitam os corações indômitos”</span>
+                </div>
+
+                <div class="md:col-span-2 space-y-4">
+                    <p id="casaDescricao" class="leading-relaxed">
+                        Fundada por Godric Gryffindor, valoriza a coragem, a ousadia, a nobreza e o cavalheirismo. Seus membros são conhecidos por enfrentarem grandes perigos para defender o que é certo.
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="p-3 rounded-lg bg-black/25 border border-yellow-500/20">
+                            <span class="text-xs texto-suave block">Fundador(a)</span>
+                            <strong id="casaFundador" class="text-sm texto-destaque">Godric Gryffindor</strong>
+                        </div>
+                        <div class="p-3 rounded-lg bg-black/25 border border-yellow-500/20">
+                            <span class="text-xs texto-suave block">Elemento</span>
+                            <strong id="casaElemento" class="text-sm texto-destaque">Fogo 🔥</strong>
+                        </div>
+                        <div class="p-3 rounded-lg bg-black/25 border border-yellow-500/20">
+                            <span class="text-xs texto-suave block">Fantasma</span>
+                            <strong id="casaFantasma" class="text-sm texto-destaque">Nick Quase Sem Cabeça</strong>
+                        </div>
+                        <div class="p-3 rounded-lg bg-black/25 border border-yellow-500/20">
+                            <span class="text-xs texto-suave block">Salão Comunal</span>
+                            <strong id="casaSalao" class="text-sm texto-destaque">Torre da Grifinória</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: GRIMÓRIO DE FEITIÇOS INTERATIVOS -->
+        <section id="feiticos" class="space-y-6">
+            <div class="text-center">
+                <h2 class="text-2xl sm:text-4xl font-bold texto-destaque">🪄 Grimório Interativo de Feitiços</h2>
+                <p class="texto-suave mt-2">Clique nos botões dos encantamentos para lançar magia diretamente na tela!</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- Feitiço 1: Wingardium Leviosa -->
+                <div id="cardLeviosa" class="card-pergaminho p-5 flex flex-col justify-between text-center">
+                    <div>
+                        <span class="text-4xl block mb-2">🪶</span>
+                        <h3 class="text-lg font-bold texto-destaque">Wingardium Leviosa</h3>
+                        <p class="text-xs texto-suave mt-2 mb-4">Faz objetos levitarem no ar. Lembre-se: é <em>Leviôsa</em>, e não <em>Leviosá</em>!</p>
+                    </div>
+                    <button onclick="lancarFeitico('leviosa')" class="btn-magico w-full py-2.5 rounded-lg text-sm">
+                        ✨ Levitar Cards
+                    </button>
+                </div>
+
+                <!-- Feitiço 2: Expelliarmus -->
+                <div class="card-pergaminho p-5 flex flex-col justify-between text-center">
+                    <div>
+                        <span class="text-4xl block mb-2">⚡</span>
+                        <h3 class="text-lg font-bold texto-destaque">Expelliarmus</h3>
+                        <p class="text-xs texto-suave mt-2 mb-4">O clássico feitiço de desarmamento de Harry Potter, emitindo um lampejo escarlate.</p>
+                    </div>
+                    <button onclick="lancarFeitico('expelliarmus')" class="btn-magico w-full py-2.5 rounded-lg text-sm">
+                        🔥 Lançar Raio
+                    </button>
+                </div>
+
+                <!-- Feitiço 3: Expecto Patronum -->
+                <div class="card-pergaminho p-5 flex flex-col justify-between text-center">
+                    <div>
+                        <span class="text-4xl block mb-2">🦌</span>
+                        <h3 class="text-lg font-bold texto-destaque">Expecto Patronum</h3>
+                        <p class="text-xs texto-suave mt-2 mb-4">Conjura uma luz prateada protetora alimentada pelas suas lembranças mais felizes.</p>
+                    </div>
+                    <button onclick="lancarFeitico('patronum')" class="btn-magico w-full py-2.5 rounded-lg text-sm">
+                        ❄️ Invocar Patrono
+                    </button>
+                </div>
+
+                <!-- Feitiço 4: Protego -->
+                <div class="card-pergaminho p-5 flex flex-col justify-between text-center">
+                    <div>
+                        <span class="text-4xl block mb-2">🛡️</span>
+                        <h3 class="text-lg font-bold texto-destaque">Protego Maxima</h3>
+                        <p class="text-xs texto-suave mt-2 mb-4">Cria uma barreira mágica invisível ao redor da tela contra azarações e maldições.</p>
+                    </div>
+                    <button onclick="lancarFeitico('protego')" class="btn-magico w-full py-2.5 rounded-lg text-sm">
+                        💠 Ativar Escudo
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: QUIZ INTERATIVO DO CHAPÉU SELETOR -->
+        <section id="chapeu" class="card-pergaminho p-6 sm:p-10">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-5xl block mb-2">🎩</span>
+                <h2 class="text-2xl sm:text-4xl font-bold texto-destaque">Cerimônia do Chapéu Seletor</h2>
+                <p class="texto-suave mt-2">
+                    “Oh, vocês podem não me achar atraente, mas não julguem pela aparência...” Responda às 3 perguntas para descobrir sua verdadeira casa!
+                </p>
+            </div>
+
+            <div id="areaQuiz" class="max-w-2xl mx-auto space-y-6">
+                <!-- Pergunta Atual -->
+                <div class="p-5 rounded-xl bg-black/25 border border-yellow-500/30">
+                    <span id="progressoQuiz" class="text-xs uppercase tracking-wider texto-destaque font-bold">Pergunta 1 de 3</span>
+                    <h3 id="perguntaQuiz" class="text-lg sm:text-xl font-bold mt-1 mb-4">
+                        Diante de uma porta trancada em um corredor proibido de Hogwarts, o que você faz?
+                    </h3>
+                    <div id="opcoesQuiz" class="grid grid-cols-1 gap-3">
+                        <!-- Botões preenchidos via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resultado do Quiz (Oculto inicialmente) -->
+            <div id="resultadoQuiz" class="hidden max-w-xl mx-auto text-center p-6 rounded-xl bg-black/35 border-2 border-yellow-500/60 space-y-4">
+                <span id="emojiResultado" class="text-6xl block">🦁</span>
+                <p class="text-sm uppercase tracking-widest texto-suave">O Chapéu Seletor decidiu:</p>
+                <h3 id="tituloResultado" class="text-3xl font-extrabold texto-destaque">GRIFINÓRIA!</h3>
+                <p id="textoResultado" class="text-sm leading-relaxed"></p>
+                <div class="pt-3 flex flex-wrap justify-center gap-3">
+                    <button id="btnAplicarCasaResultado" class="btn-magico px-5 py-2.5 rounded-lg text-sm">
+                        🎨 Aplicar Cores desta Casa no Site
+                    </button>
+                    <button onclick="reiniciarQuiz()" class="px-5 py-2.5 rounded-lg border border-yellow-500/60 texto-destaque fonte-magica text-sm font-bold hover:bg-yellow-500/10 cursor-pointer">
+                        🔄 Refazer Teste
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="cabecalho-fixo mt-16 py-8 px-4 text-center border-t-2 border-yellow-600/50">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <p class="fonte-magica font-bold texto-destaque text-base">
+                “Juro solenemente não fazer nada de bom.”  footprints 🐾
+            </p>
+            <p class="text-xs texto-suave">
+                Portal Interativo de Hogwarts • Desenvolvido com HTML, CSS e JavaScript
+            </p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA INTERATIVA EM JAVASCRIPT -->
+    <script>
+        // --- 1. DADOS DAS 4 CASAS ---
+        const dadosCasas = {
+            grifinoria: {
+                nome: 'Grifinória',
+                emoji: '🦁',
+                lema: '“Onde habitam os corações indômitos”',
+                descricao: 'Fundada por Godric Gryffindor, valoriza a coragem, a ousadia, a nobreza e o cavalheirismo. Seus membros são conhecidos por enfrentarem grandes perigos para defender o que é certo.',
+                fundador: 'Godric Gryffindor',
+                elemento: 'Fogo 🔥',
+                fantasma: 'Nick Quase Sem Cabeça',
+                salao: 'Torre da Grifinória'
+            },
+            sonserina: {
+                nome: 'Sonserina',
+                emoji: '🐍',
+                lema: '“Você fará grandes amigos e alcançará a grandeza”',
+                descricao: 'Fundada por Salazar Slytherin, preza pela ambição, astúcia, liderança e determinação. Bruxos da Sonserina sabem exatamente o que querem e usam sua inteligência estratégica para vencer.',
+                fundador: 'Salazar Slytherin',
+                elemento: 'Água 🌊',
+                fantasma: 'Barão Sangrento',
+                salao: 'Masmorras do Castelo'
+            },
+            corvinal: {
+                nome: 'Corvinal',
+                emoji: '🦅',
+                lema: '“O espírito sem limites é o maior tesouro do homem”',
+                descricao: 'Fundada por Rowena Ravenclaw, celebra a inteligência, a sabedoria, a criatividade e a sede de aprendizado. Para entrar em seu salão comunal, é preciso resolver um enigma filosófico.',
+                fundador: 'Rowena Ravenclaw',
+                elemento: 'Ar 🌪️',
+                fantasma: 'Dama Cinzenta',
+                salao: 'Torre Oeste'
+            },
+            lufalufa: {
+                nome: 'Lufa-Lufa',
+                emoji: '🦡',
+                lema: '“Justos, leais e pacientes, não temem o trabalho duro”',
+                descricao: 'Fundada por Helga Hufflepuff, acolhe a todos com justiça, lealdade inabalável, dedicação e gentileza. É a casa que produziu o menor número de bruxos das trevas na história.',
+                fundador: 'Helga Hufflepuff',
+                elemento: 'Terra 🌿',
+                fantasma: 'Frei Gorducho',
+                salao: 'Porão perto das Cozinhas'
+            }
+        };
+
+        function selecionarDetalheCasa(casaKey) {
+            const casa = dadosCasas[casaKey];
+            document.getElementById('casaEmoji').textContent = casa.emoji;
+            document.getElementById('casaNome').textContent = casa.nome;
+            document.getElementById('casaLema').textContent = casa.lema;
+            document.getElementById('casaDescricao').textContent = casa.descricao;
+            document.getElementById('casaFundador').textContent = casa.fundador;
+            document.getElementById('casaElemento').textContent = casa.elemento;
+            document.getElementById('casaFantasma').textContent = casa.fantasma;
+            document.getElementById('casaSalao').textContent = casa.salao;
+        }
+
+        // --- 2. SELETOR DE TEMA DA CASA E MODO LUMOS/NOX ---
+        function mudarTemaCasa(casaKey) {
+            const body = document.body;
+            const manterLumos = body.classList.contains('modo-lumos');
+            body.className = 'antialiased';
+            
+            if (casaKey !== 'grifinoria') {
+                body.classList.add(`tema-${casaKey}`);
+            }
+            if (manterLumos) {
+                body.classList.add('modo-lumos');
+            }
+            mostrarNotificacao('🎨', `Tema ${dadosCasas[casaKey].nome}`, `As cores do castelo agora representam ${dadosCasas[casaKey].nome}!`);
+        }
+
+        const btnLumos = document.getElementById('btnLumos');
+        const txtLumos = document.getElementById('txtLumos');
+        btnLumos.addEventListener('click', () => {
+            document.body.classList.toggle('modo-lumos');
+            const ativo = document.body.classList.contains('modo-lumos');
+            txtLumos.textContent = ativo ? 'Nox' : 'Lumos';
+            btnLumos.querySelector('span').textContent = ativo ? '🌙' : '☀️';
+            mostrarNotificacao(
+                ativo ? '☀️' : '🌙',
+                ativo ? 'Lumos Maxima!' : 'Nox!',
+                ativo ? 'Pergaminho iluminado para leitura clara.' : 'As luzes do castelo foram apagadas.'
+            );
+        });
+
+        // --- 3. CONTROLE DE TAMANHO DA FONTE E MENU MOBILE ---
+        let escalaFonte = 100;
+        const conteudoPrincipal = document.getElementById('conteudoPrincipal');
+
+        document.getElementById('btnFonteMais').addEventListener('click', () => {
+            if (escalaFonte < 125) {
+                escalaFonte += 5;
+                conteudoPrincipal.style.fontSize = `${escalaFonte}%`;
+            }
+        });
+
+        document.getElementById('btnFonteMenos').addEventListener('click', () => {
+            if (escalaFonte > 85) {
+                escalaFonte -= 5;
+                conteudoPrincipal.style.fontSize = `${escalaFonte}%`;
+            }
+        });
+
+        document.getElementById('btnMenuMobile').addEventListener('click', () => {
+            const menu = document.getElementById('menuMobile');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        });
+
+        // Botão da Carta de Hogwarts
+        document.getElementById('btnCartaHogwarts').addEventListener('click', () => {
+            const carta = document.getElementById('caixaCarta');
+            carta.classList.toggle('hidden');
+            if (!carta.classList.contains('hidden')) {
+                mostrarNotificacao('🦉', 'Coruja Recebida!', 'Sua carta de aceitação de Hogwarts foi aberta.');
+            }
+        });
+
+        // --- 4. GRIMÓRIO DE FEITIÇOS INTERATIVOS ---
+        let levitando = false;
+        function lancarFeitico(tipo) {
+            const camada = document.getElementById('camadaFeitico');
+            camada.className = ''; // Limpa flashes anteriores
+
+            if (tipo === 'leviosa') {
+                levitando = !levitando;
+                const cards = document.querySelectorAll('#feiticos .card-pergaminho');
+                cards.forEach(card => card.classList.toggle('efeito-leviosa', levitando));
+                mostrarNotificacao(
+                    '🪶',
+                    'Wingardium Leviosa!',
+                    levitando ? 'Os objetos do grimório estão flutuando no ar!' : 'Finite Incantatem! Os objetos pousaram.'
+                );
+            } else if (tipo === 'expelliarmus') {
+                camada.classList.add('flash-expelliarmus');
+                mostrarNotificacao('⚡', 'Expelliarmus!', 'Um feixe escarlate cruzou o salão!');
+                setTimeout(() => camada.className = '', 650);
+            } else if (tipo === 'patronum') {
+                camada.classList.add('flash-patronum');
+                mostrarNotificacao('🦌', 'Expecto Patronum!', 'Uma névoa prateada brilhante afastou toda a escuridão!');
+                setTimeout(() => camada.className = '', 1100);
+            } else if (tipo === 'protego') {
+                camada.classList.add('flash-protego');
+                mostrarNotificacao('🛡️', 'Protego Maxima!', 'Escudo mágico ativado ao redor da página!');
+                setTimeout(() => camada.className = '', 1300);
+            }
+        }
+
+        // --- 5. SISTEMA DE NOTIFICAÇÃO MÁGICA ---
+        let timeoutNotificacao;
+        function mostrarNotificacao(icone, titulo, texto) {
+            const box = document.getElementById('notificacaoMagica');
+            document.getElementById('iconeNotificacao').textContent = icone;
+            document.getElementById('tituloNotificacao').textContent = titulo;
+            document.getElementById('textoNotificacao').textContent = texto;
+
+            box.classList.remove('hidden');
+            clearTimeout(timeoutNotificacao);
+            timeoutNotificacao = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3500);
+        }
+
+        // --- 6. QUIZ DO CHAPÉU SELETOR ---
+        const perguntasQuiz = [
+            {
+                pergunta: 'Diante de uma porta trancada em um corredor proibido de Hogwarts, o que você faz?',
+                opcoes: [
+                    { texto: 'Uso Alohomora e entro imediatamente para investigar o mistério!', casa: 'grifinoria' },
+                    { texto: 'Analiso as runas na porta para descobrir quem a trancou e por quê.', casa: 'corvinal' },
+                    { texto: 'Vejo se há algo valioso ali que possa me dar vantagem no futuro.', casa: 'sonserina' },
+                    { texto: 'Chamo meus amigos para decidirmos juntos se é seguro prosseguir.', casa: 'lufalufa' }
+                ]
+            },
+            {
+                pergunta: 'Qual matéria de Hogwarts você mais gostaria de dominar?',
+                opcoes: [
+                    { texto: 'Defesa Contra as Artes das Trevas', casa: 'grifinoria' },
+                    { texto: 'Poções Avançadas', casa: 'sonserina' },
+                    { texto: 'Feitiços e Transfiguração', casa: 'corvinal' },
+                    { texto: 'Herbologia e Trato das Criaturas Mágicas', casa: 'lufalufa' }
+                ]
+            },
+            {
+                pergunta: 'Como você gostaria de ser lembrado na história do Mundo Bruxo?',
+                opcoes: [
+                    { texto: 'Como alguém destemido que lutou pelos inocentes.', casa: 'grifinoria' },
+                    { texto: 'Como um grande líder que realizou feitos extraordinários.', casa: 'sonserina' },
+                    { texto: 'Como uma mente brilhante que descobriu novos segredos da magia.', casa: 'corvinal' },
+                    { texto: 'Como um amigo leal, justo e querido por todos.', casa: 'lufalufa' }
+                ]
+            }
+        ];
+
+        let indicePergunta = 0;
+        let pontuacao = { grifinoria: 0, sonserina: 0, corvinal: 0, lufalufa: 0 };
+
+        function carregarPerguntaQuiz() {
+            const atual = perguntasQuiz[indicePergunta];
+            document.getElementById('progressoQuiz').textContent = `Pergunta ${indicePergunta + 1} de ${perguntasQuiz.length}`;
+            document.getElementById('perguntaQuiz').textContent = atual.pergunta;
+
+            const containerOpcoes = document.getElementById('opcoesQuiz');
+            containerOpcoes.innerHTML = '';
+
+            atual.opcoes.forEach(opcao => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 rounded-lg border border-yellow-500/40 bg-black/20 hover:bg-yellow-500/15 hover:border-yellow-400 transition cursor-pointer text-sm sm:text-base';
+                btn.textContent = opcao.texto;
+                btn.onclick = () => responderQuiz(opcao.casa);
+                containerOpcoes.appendChild(btn);
+            });
+        }
+
+        function responderQuiz(casaEscolhida) {
+            pontuacao[casaEscolhida]++;
+            indicePergunta++;
+
+            if (indicePergunta < perguntasQuiz.length) {
+                carregarPerguntaQuiz();
+            } else {
+                exibirResultadoQuiz();
+            }
+        }
+
+        function exibirResultadoQuiz() {
+            document.getElementById('areaQuiz').classList.add('hidden');
+            const boxResultado = document.getElementById('resultadoQuiz');
+            boxResultado.classList.remove('hidden');
+
+            // Descobre a casa com maior pontuação
+            const casaVencedora = Object.keys(pontuacao).reduce((a, b) => pontuacao[a] >= pontuacao[b] ? a : b);
+            const info = dadosCasas[casaVencedora];
+
+            document.getElementById('emojiResultado').textContent = info.emoji;
+            document.getElementById('tituloResultado').textContent = `${info.nome.toUpperCase()}!`;
+            document.getElementById('textoResultado').textContent = info.descricao;
+
+            const btnAplicar = document.getElementById('btnAplicarCasaResultado');
+            btnAplicar.onclick = () => mudarTemaCasa(casaVencedora);
+
+            mostrarNotificacao(info.emoji, `Chapéu Seletor: ${info.nome}!`, 'Parabéns pela sua seleção em Hogwarts!');
+        }
+
+        function reiniciarQuiz() {
+            indicePergunta = 0;
+            pontuacao = { grifinoria: 0, sonserina: 0, corvinal: 0, lufalufa: 0 };
+            document.getElementById('resultadoQuiz').classList.add('hidden');
+            document.getElementById('areaQuiz').classList.remove('hidden');
+            carregarPerguntaQuiz();
+        }
+
+        // Inicializa o Quiz ao carregar a página
+        carregarPerguntaQuiz();
+    </script>
+</body>
+</html>
